@@ -253,11 +253,11 @@ const pushHandler = (config: Schema) =>
       })
     );
 
-    if (attempt.error) {
-      if (attempt.error.code === 'existing_language_not_selected') {
+    if (!attempt.response.ok) {
+      if (attempt.error?.code === 'existing_language_not_selected') {
         handleMappingError(params.fileMappings);
       }
-      if (attempt.error.code !== 'conflict_is_not_resolved') {
+      if (attempt.error?.code !== 'conflict_is_not_resolved') {
         handleLoadableError(attempt);
       }
       const forceMode = await promptConflicts(opts);
