@@ -163,13 +163,12 @@ async function fetchZipBlob(opts: PullOptions, ifNoneMatch?: string) {
   // 412 is not modified for POST request
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/412
   // 304 is not modified for GET request
-  const notModified = [412, 304].includes(loadable.response?.status ?? 0);
+  const notModified =
+    !!ifNoneMatch && [412, 304].includes(loadable.response.status);
   if (!notModified) {
     handleLoadableError(loadable);
   }
-  const etag = loadable.response
-    ? extractETagFromResponse(loadable.response)
-    : undefined;
+  const etag = extractETagFromResponse(loadable.response);
 
   return {
     data: loadable.data,

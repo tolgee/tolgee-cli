@@ -23,8 +23,8 @@ describe('push', () => {
   });
 
   it.each([
-    ['undefined error', { 'Content-Length': '0' }],
-    ['empty string error', {}],
+    ['with Content-Length: 0', { 'Content-Length': '0' }],
+    ['without Content-Length', {}],
   ])(
     'fails when the import fails with an empty body (%s)',
     async (_, headers) => {
