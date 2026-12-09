@@ -1,14 +1,11 @@
 import { Command } from 'commander';
-import { fileURLToPath } from 'url';
 import push from '#cli/commands/push.js';
 import { createTolgeeClient } from '#cli/client/TolgeeClient.js';
-
-const FILE = fileURLToPath(new URL('../../package.json', import.meta.url));
 
 async function pushAgainst(response: Response) {
   vi.stubGlobal('fetch', async () => response);
   const command: Command = push({
-    push: { files: [{ path: FILE, language: 'en' }], forceMode: 'OVERRIDE' },
+    push: { files: [{ path: './package.json', language: 'en' }], forceMode: 'OVERRIDE' },
   });
   command.setOptionValue(
     'client',
