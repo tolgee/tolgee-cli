@@ -20,7 +20,7 @@ export function createTolgeeClient(props: Props) {
 }
 
 export const handleLoadableError = (loadable: LoadableData) => {
-  if (loadable.error) {
+  if (!loadable.response.ok) {
     throw new LoadableError(loadable);
   }
 };
