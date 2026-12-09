@@ -5,7 +5,10 @@ import { createTolgeeClient } from '#cli/client/TolgeeClient.js';
 async function pushAgainst(response: Response) {
   vi.stubGlobal('fetch', async () => response);
   const command: Command = push({
-    push: { files: [{ path: './package.json', language: 'en' }], forceMode: 'OVERRIDE' },
+    push: {
+      files: [{ path: './package.json', language: 'en' }],
+      forceMode: 'OVERRIDE',
+    },
   });
   command.setOptionValue(
     'client',
