@@ -1,3 +1,10 @@
+## [2.21.1](https://github.com/tolgee/tolgee-cli/compare/v2.21.0...v2.21.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* surface API errors that have an empty response body ([#209](https://github.com/tolgee/tolgee-cli/issues/209)) ([7ee6d07](https://github.com/tolgee/tolgee-cli/commit/7ee6d0718e6fe41beb82d27e78fa37baf575616e))
+
 # [2.21.0](https://github.com/tolgee/tolgee-cli/compare/v2.20.0...v2.21.0) (2026-10-11)
 
 
