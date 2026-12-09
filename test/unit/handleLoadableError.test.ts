@@ -20,9 +20,7 @@ describe('handleLoadableError', () => {
     expect(() => handleLoadableError(loadable as any)).toThrow(LoadableError);
   });
 
-  it('throws for a rate limit response with an empty body', () => {
-    // openapi-fetch leaves `error` undefined when the body is empty
-    // (e.g. 429 responses from a proxy), see issue #208
+  it('throws for a rate limit response with an undefined error', () => {
     const loadable = {
       error: undefined,
       response: new Response(null, { status: 429 }),

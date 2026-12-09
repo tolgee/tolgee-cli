@@ -43,6 +43,8 @@ describe('pull', () => {
   );
 
   it('fails when an unconditional request returns 412', async () => {
+    vi.mocked(getETag).mockReturnValue(undefined);
+
     await expect(pullAgainst(412)).rejects.toThrow(/status: 412/);
   });
 });
