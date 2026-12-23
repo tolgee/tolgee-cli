@@ -62,7 +62,17 @@ export function getFileMatcher(file: string, template: string) {
       }
     } else {
       const next = templateParts[i + 1];
-      if (next) {
+      const rest = templateParts.slice(i + 1).join('');
+      if (
+        variable === PLACEHOLDER_DOUBLE_ASTERISK &&
+        next?.startsWith('/') &&
+        !rest.includes(PLACEHOLDER_DOUBLE_ASTERISK)
+      ) {
+        // "**" spans any number of directories, including none, so keep as
+        // many path segments as the rest of the template has
+        const depth = rest.split('/').length - 1;
+        fileName = '/' + fileName.split('/').slice(-depth).join('/');
+      } else if (next) {
         const variableEnd = fileName.indexOf(next);
         if (getVariableName(next) || variableEnd === -1) {
           throw new FileMatcherException(
