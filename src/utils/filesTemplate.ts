@@ -1,4 +1,4 @@
-import { glob } from 'tinyglobby';
+import { escapePath, glob } from 'tinyglobby';
 import { exitWithError } from './logger.js';
 import { FileMatch } from '../schema.js';
 
@@ -125,7 +125,7 @@ export function getGlobPattern(template: string) {
           return '*';
         }
       } else {
-        return part;
+        return escapePath(part);
       }
     })
     .join('');
