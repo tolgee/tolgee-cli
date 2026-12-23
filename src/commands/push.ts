@@ -3,7 +3,8 @@ import type { BaseOptions } from '../options.js';
 import { extname, join } from 'path';
 import { readdir, readFile, stat } from 'fs/promises';
 import { Command, Option } from 'commander';
-import { glob } from 'tinyglobby';
+import { escapePath, glob } from 'tinyglobby';
+import { existsSync } from 'fs';
 import { exit } from 'process';
 
 import {
@@ -64,7 +65,8 @@ type PushOptions = BaseOptions & {
 
 async function allInPattern(pattern: string) {
   const files: File[] = [];
-  const items = await glob(pattern);
+  // A path that exists is taken literally, even if it has characters like "("
+  const items = await glob(existsSync(pattern) ? escapePath(pattern) : pattern);
   for (const item of items) {
     if ((await stat(item)).isDirectory()) {
       files.push(...(await readDirectory(item)));
