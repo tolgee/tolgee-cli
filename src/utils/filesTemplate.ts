@@ -1,6 +1,7 @@
 import { glob } from 'tinyglobby';
 import { exitWithError } from './logger.js';
 import { FileMatch } from '../schema.js';
+import { resolve } from 'node:path';
 
 const GLOB_EXISTING_DOUBLE_STAR = /(\*\*)/g;
 const GLOB_EXISTING_STAR = /(\*)/g;
@@ -137,7 +138,10 @@ export async function findFilesByTemplate(
   template: string
 ): Promise<FileMatch[]> {
   try {
-    const sanitized = sanitizeTemplate(template);
+    // glob returns absolute paths, so the template has to be absolute too.
+    // An empty template stays empty: resolving it would give the current folder.
+    const absolute = template ? resolve(template).replace(/\\/g, '/') : '';
+    const sanitized = sanitizeTemplate(absolute);
     const globPattern = getGlobPattern(sanitized);
     const files = await glob(globPattern, { onlyFiles: true, absolute: true });
     return files.map((file) => {
