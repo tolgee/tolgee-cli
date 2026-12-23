@@ -137,4 +137,28 @@ describe('filesTemplate', () => {
       `Can't have two variables without separator ({languageTag} + {__asterisk})`
     );
   });
+
+  it.each([
+    ['./i18n/en.json', './i18n/**/{languageTag}.json', undefined],
+    ['./i18n/a/en.json', './i18n/**/{languageTag}.json', undefined],
+    ['./i18n/a/b/en.json', './i18n/**/{languageTag}.json', undefined],
+    [
+      './i18n/common/en.json',
+      './i18n/**/{namespace}/{languageTag}.json',
+      'common',
+    ],
+    [
+      './i18n/a/b/common/en.json',
+      './i18n/**/{namespace}/{languageTag}.json',
+      'common',
+    ],
+  ])('matches %s against %s', (file, template, namespace) => {
+    const sanitized = sanitizeTemplate(template);
+
+    expect(getFileMatcher(file, sanitized)).toEqual({
+      path: file,
+      language: 'en',
+      ...(namespace && { namespace }),
+    });
+  });
 });
