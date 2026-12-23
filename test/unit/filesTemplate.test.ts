@@ -2,9 +2,29 @@ import {
   sanitizeTemplate,
   getGlobPattern,
   getFileMatcher,
+  findFilesByTemplate,
 } from '#cli/utils/filesTemplate.js';
+import { relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 describe('filesTemplate', () => {
+  it.each(['./', ''])(
+    'finds files by a relative template (prefix %j)',
+    async (prefix) => {
+      const fixtures = fileURLToPath(
+        new URL('../__fixtures__/nestedKeysProject', import.meta.url)
+      ).replace(/\\/g, '/');
+      const dir = relative(process.cwd(), fixtures).replace(/\\/g, '/');
+
+      await expect(
+        findFilesByTemplate(`${prefix}${dir}/{languageTag}.json`)
+      ).resolves.toContainEqual({
+        path: `${fixtures}/en.json`,
+        language: 'en',
+      });
+    }
+  );
+
   it('supports languageTag variable', () => {
     const sanitized = sanitizeTemplate('./i18n/{languageTag}.json');
     const globPattern = getGlobPattern(sanitized);
