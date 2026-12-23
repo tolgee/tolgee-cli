@@ -138,8 +138,10 @@ export async function findFilesByTemplate(
   template: string
 ): Promise<FileMatch[]> {
   try {
-    // glob returns absolute paths, so the template has to be absolute too
-    const sanitized = sanitizeTemplate(resolve(template).replace(/\\/g, '/'));
+    // glob returns absolute paths, so the template has to be absolute too.
+    // An empty template stays empty: resolving it would give the current folder.
+    const absolute = template ? resolve(template).replace(/\\/g, '/') : '';
+    const sanitized = sanitizeTemplate(absolute);
     const globPattern = getGlobPattern(sanitized);
     const files = await glob(globPattern, { onlyFiles: true, absolute: true });
     return files.map((file) => {

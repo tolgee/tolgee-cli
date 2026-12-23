@@ -25,6 +25,10 @@ describe('filesTemplate', () => {
     }
   );
 
+  it('finds nothing for an empty template', async () => {
+    await expect(findFilesByTemplate('')).resolves.toEqual([]);
+  });
+
   it('supports languageTag variable', () => {
     const sanitized = sanitizeTemplate('./i18n/{languageTag}.json');
     const globPattern = getGlobPattern(sanitized);
